@@ -1,0 +1,71 @@
+{
+  "manifestVersion": 1,
+  "id": "com.kubek.beammp",
+  "name": "BeamMP",
+  "shortName": "BeamMP",
+  "description": "Multiplayer server for BeamNG.drive",
+  "game": "beamng",
+  "icon": "icon.png",
+  "author": { "name": "seeeroy" },
+  "version": "1.0.0",
+  "tags": ["beamng", "beammp"],
+  "engines": { "kubek": ">=4.0.0" },
+  "platforms": ["win32", "linux"],
+  "runtime": { "kind": "native" },
+  "variables": [
+    {
+      "key": "GAME_VERSION",
+      "label": "Version",
+      "type": "enum",
+      "options": { "from": "versions" },
+      "rules": "required",
+      "userEditable": true
+    },
+    {
+      "key": "LAUNCH_ARGS",
+      "label": "Launch arguments",
+      "type": "string",
+      "default": "",
+      "userEditable": true
+    }
+  ],
+  "versions": { "kind": "resolver", "module": "versions.ts" },
+  "install": {
+    "runIn": "host",
+    "steps": [
+      {
+        "type": "download",
+        "url": "{{DOWNLOAD_URL}}",
+        "dest": "BeamMP-Server{{EXE_SUFFIX}}"
+      },
+      { "type": "chmod", "path": "BeamMP-Server{{EXE_SUFFIX}}", "mode": "755" }
+    ]
+  },
+  "startup": {
+    "command": "./BeamMP-Server {{LAUNCH_ARGS}}",
+    "commandByPlatform": {
+      "win32": "BeamMP-Server.exe {{LAUNCH_ARGS}}",
+      "linux": "./BeamMP-Server {{LAUNCH_ARGS}}"
+    },
+    "stop": { "type": "signal:SIGINT" }
+  },
+  "detection": {
+    "running": ["Vehicle data network online", "Authenticated!"],
+    "stopping": ["Shutdown", "Closing Server"]
+  },
+  "query": { "protocol": "none", "port": { "fromVariable": "SERVER_PORT" } },
+  "ports": [
+    {
+      "key": "game",
+      "label": "Game",
+      "default": 30814,
+      "protocol": "tcp+udp",
+      "env": "SERVER_PORT",
+      "primary": true
+    }
+  ],
+  "configFiles": [
+    { "path": "ServerConfig.toml", "parser": "toml", "label": "Server Config" }
+  ],
+  "features": ["console", "backups", "files"]
+}
