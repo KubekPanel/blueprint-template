@@ -46,6 +46,32 @@ alone.
 | `configFiles`          | files the panel can parse & edit                                            | `ServerConfig.toml`                                  |
 | `features`             | which panel tabs to enable                                                  | console, backups, files                              |
 
+### Install steps
+
+Steps run in order in the server folder. Every string supports `{{...}}` substitutions.
+
+| Step         | What it does                                                                     |
+| ------------ | -------------------------------------------------------------------------------- |
+| `download`   | fetch a file, `unpack: true` extracts zip / tar.gz (exec bits are kept)           |
+| `writeFile`  | write a file, kept when the server is re-provisioned                             |
+| `template`   | copy a file from the blueprint package with substitutions                         |
+| `chmod`      | set file mode                                                                    |
+| `exec`       | run a command through `sh` / `cmd`, `commandByPlatform` per OS, `timeoutSec`      |
+| `steamcmd`   | anonymous SteamCMD `app_update` into the server folder (`appId`, `beta`, `platform`) |
+
+`exec` gets `{{JAVA_BIN}}` when the blueprint declares `JAVA_VERSION`, handy for installers like
+Forge. User values that reach a command are checked the same way as in the startup command.
+A resolver can hand extra values to the steps through `vars` in its download result, for example
+the exact loader build it picked: `return { url, vars: { LOADER_BUILD: "21.1.77" } }`, then use
+`{{LOADER_BUILD}}` in a step. `vars` never override variables. SteamCMD runs on x86-64 Linux,
+Windows and macOS only.
+
+### Query protocols
+
+`query.protocol` drives the online count and player list: `minecraft-java`, `minecraft-bedrock`,
+`source-a2s` (Valve games), `gamedig:<id>` for any [gamedig](https://github.com/gamedig/node-gamedig)
+game id (for example `gamedig:valheim`), or `none`. `query.port` must point at the real query port.
+
 ### Custom launch arguments
 
 `LAUNCH_ARGS` is an optional free-text variable substituted into the start command via
@@ -125,6 +151,32 @@ icon.png         иконка, указанная в "icon" манифеста (
 | `ports`                | объявленные порты (один `primary`)                            | игровой порт `30814` (tcp+udp)                         |
 | `configFiles`          | файлы, которые панель парсит/правит                           | `ServerConfig.toml`                                    |
 | `features`             | какие вкладки панели включить                                 | консоль, бэкапы, файлы                                 |
+
+### Шаги установки
+
+Шаги выполняются по порядку в папке сервера, в любой строке работают подстановки `{{...}}`.
+
+| Шаг          | Что делает                                                                      |
+| ------------ | ------------------------------------------------------------------------------- |
+| `download`   | скачать файл, `unpack: true` распакует zip / tar.gz (права на исполнение сохраняются) |
+| `writeFile`  | записать файл, при переустановке существующий не трогается                       |
+| `template`   | скопировать файл из пакета blueprint с подстановками                             |
+| `chmod`      | выставить права                                                                 |
+| `exec`       | выполнить команду через `sh` / `cmd`, `commandByPlatform` под ОС, `timeoutSec`   |
+| `steamcmd`   | анонимный `app_update` через SteamCMD в папку сервера (`appId`, `beta`, `platform`) |
+
+В `exec` доступен `{{JAVA_BIN}}`, если blueprint объявляет `JAVA_VERSION`, это удобно для
+установщиков вроде Forge. Пользовательские значения в команде проверяются так же, как в команде
+запуска. Резолвер может передать шагам доп. значения через `vars` в результате загрузки, например
+точную сборку загрузчика: `return { url, vars: { LOADER_BUILD: "21.1.77" } }`, а в шаге написать
+`{{LOADER_BUILD}}`. `vars` не перезаписывают переменные. SteamCMD работает только на Linux x86-64,
+Windows и macOS.
+
+### Протоколы опроса
+
+`query.protocol` отвечает за онлайн и список игроков: `minecraft-java`, `minecraft-bedrock`,
+`source-a2s` (игры Valve), `gamedig:<id>` для любой игры из [gamedig](https://github.com/gamedig/node-gamedig)
+(например `gamedig:valheim`) или `none`. `query.port` должен указывать на настоящий порт опроса.
 
 ### Свои аргументы запуска
 
