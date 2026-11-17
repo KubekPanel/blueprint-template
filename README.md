@@ -34,6 +34,7 @@ alone.
 | Section                | What it does                                                                | In this example                                      |
 | ---------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `id` / `name` / `game` | reverse-domain id, display name, game family                                | `com.kubek.beammp`, BeamMP, `beamng`                 |
+| `gameName`             | game title, the panel groups server types of one `game` under it            | `BeamNG.drive`                                       |
 | `platforms`            | **OS gate** - hide the type on hosts not in the list; omit for "everywhere" | `["win32", "linux"]`                                 |
 | `runtime`              | `native` (spawn a process) or `docker` (unavailable for now)                | `native`                                             |
 | `variables`            | inputs shown in the create form / passed as env                             | `GAME_VERSION` enum + optional `LAUNCH_ARGS`         |
@@ -140,6 +141,7 @@ icon.png         иконка, указанная в "icon" манифеста (
 | Секция                 | Назначение                                                    | В этом примере                                         |
 | ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------ |
 | `id` / `name` / `game` | reverse-domain id, имя, семейство игры                        | `com.kubek.beammp`, BeamMP, `beamng`                   |
+| `gameName`             | название игры, панель группирует типы одной `game` под ним    | `BeamNG.drive`                                         |
 | `platforms`            | **ОС-гейт** - скрыть тип на неподходящих ОС; без поля - везде | `["win32", "linux"]`                                   |
 | `runtime`              | `native` (процесс) или `docker` (временно недоступен)         | `native`                                               |
 | `variables`            | поля формы создания / переменные окружения                    | enum `GAME_VERSION` + опциональный `LAUNCH_ARGS`       |

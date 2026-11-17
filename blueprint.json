@@ -5,6 +5,7 @@
   "shortName": "BeamMP",
   "description": "Multiplayer server for BeamNG.drive",
   "game": "beamng",
+  "gameName": "BeamNG.drive",
   "icon": "icon.png",
   "author": { "name": "seeeroy" },
   "version": "1.0.0",
